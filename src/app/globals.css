@@ -1,21 +1,25 @@
-/* Velloway Hair Studio: lavender and grey, light version.
+/* Velloway Hair Studio: stone, charcoal and violet, from the brand guide.
    Every text colour pair below passes WCAG AA contrast (4.5:1 or more),
-   and form-field borders reach 3:1. */
+   and form-field borders reach 3:1. The tests check these pairs. */
 
 :root {
-  --bg: #eeecef;
-  --panel: #ffffff;
-  --hero: #e3dcee;
-  --text: #2e2b2f;
-  --muted: #5c5760;
-  --line: #b9b2c2; /* decorative dashed borders */
-  --field-border: #857c90; /* 3:1 or more against white, for form fields */
-  --rule: #dcd7e1;
-  --accent: #6a4c9c;
-  --accent-dark: #563c82;
-  --on-accent: #ffffff;
-  --error: #a3213a;
+  --stone: #f1eeea;
+  --paper: #f7f5f2;
+  --charcoal: #2e2b2f;
+  --violet: #6a4c9c;
+  --violet-deep: #563c82;
+  --lilac: #b9a3de;
+  --mist: #e3dcee;
+  --muted: #5f5a55;
+  --line: #d9d3cc; /* body text on charcoal */
+  --base: #a9a3a0; /* small print on charcoal */
+  --map: #3a363b;
+  --map-road: #48444a;
+  --field-border: #7d7772; /* 3:1 or more against white, for form fields */
+  --error: #9e1f33;
+  --error-bg: #fbe9ec;
 
+  --font-display: "Marcellus", Georgia, serif;
   --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -37,15 +41,19 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  * {
+    transition: none !important;
+  }
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--stone);
+  color: var(--charcoal);
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -53,42 +61,65 @@ h1,
 h2,
 h3,
 p,
-ul {
+ul,
+ol,
+dl,
+dd {
   margin: 0;
 }
 
-h1,
-h2 {
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 4.75rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+h2,
+h3 {
   font-family: var(--font-head);
   font-weight: 700;
-  line-height: 1.08;
+}
+
+h2 {
+  font-size: 3rem;
+  line-height: 1.17;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
 a {
-  color: var(--accent);
-}
-
-a:hover {
-  color: var(--accent-dark);
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--violet);
   outline-offset: 3px;
+}
+
+/* On dark grounds the focus ring changes colour so it stays visible (3:1 or more). */
+.demo-banner :focus-visible,
+.studio :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--lilac);
+}
+
+.steps :focus-visible {
+  outline-color: var(--stone);
 }
 
 .container {
   max-width: var(--max);
   margin: 0 auto;
-  padding-inline: 24px;
+  padding-inline: 32px;
 }
 
 .muted {
   color: var(--muted);
-}
-
-.small {
-  font-size: 0.9375rem;
 }
 
 /* Skip link: hidden until focused with the keyboard. */
@@ -97,10 +128,10 @@ a:hover {
   left: 16px;
   top: -64px;
   padding: 12px 16px;
-  background: var(--panel);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--charcoal);
   border-radius: var(--radius);
-  z-index: 10;
+  z-index: 20;
 }
 
 .skip-link:focus {
@@ -108,39 +139,46 @@ a:hover {
 }
 
 .demo-banner {
-  background: var(--rule);
-  color: var(--text);
+  background: var(--charcoal);
+  color: var(--lilac);
   text-align: center;
   font-size: 0.8125rem;
-  padding: 8px 24px;
+  letter-spacing: 0.03em;
+  padding: 6px 24px;
 }
 
 /* Header */
 .site-header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
   align-items: center;
   justify-content: space-between;
-  padding-block: 24px;
+  gap: 24px;
+  min-height: 96px;
 }
 
-.logo {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 1.375rem;
-  letter-spacing: 0.08em;
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-wordmark {
+  width: 222px;
+  height: auto;
 }
 
 .site-header nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
   align-items: center;
+  gap: 40px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.site-header nav a {
+  white-space: nowrap;
 }
 
 .site-header nav a:not(.button) {
-  color: var(--text);
   text-decoration: none;
   padding-block: 12px;
 }
@@ -154,29 +192,29 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 52px;
   padding: 0 28px;
   border-radius: var(--radius);
-  font: inherit;
-  font-weight: 600;
+  border: 1.5px solid transparent;
+  font: 600 1rem/1 var(--font-body);
   text-decoration: none;
   cursor: pointer;
-  border: 1.5px solid transparent;
+  transition: background 0.2s;
 }
 
 .button-small {
   min-height: 44px;
   padding: 0 22px;
+  font-size: 0.9375rem;
 }
 
 .button-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--violet);
+  color: var(--stone);
 }
 
 .button-primary:hover {
-  background: var(--accent-dark);
-  color: var(--on-accent);
+  background: var(--violet-deep);
 }
 
 .button-primary:disabled {
@@ -185,21 +223,44 @@ a:hover {
 }
 
 .button-outline {
-  border-color: var(--text);
-  color: var(--text);
+  border-color: var(--charcoal);
+  color: var(--charcoal);
 }
 
 .button-outline:hover {
-  background: var(--panel);
-  color: var(--text);
+  background: var(--paper);
 }
 
-/* Photos */
+.button-light {
+  background: var(--stone);
+  color: var(--charcoal);
+}
+
+.button-light:hover {
+  background: var(--paper);
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.lead {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 460px;
+}
+
+/* Photos: next/image fills the box, which sets the shape. */
 .photo {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  background: var(--hero);
+  background: var(--mist);
 }
 
 .photo img {
@@ -207,125 +268,326 @@ a:hover {
 }
 
 /* Hero */
-.hero-wrap {
-  padding-bottom: 80px;
-}
-
 .hero {
-  position: relative;
-  min-height: 560px;
-  display: flex;
-  align-items: flex-end;
-}
-
-.hero-photo {
-  position: absolute;
-  inset: 0;
-}
-
-/* Keeps the client by the window in view as the frame narrows. */
-.hero-photo img {
-  object-position: 82% 50%;
-}
-
-.hero-text {
-  position: relative;
-  margin: 24px;
-  padding: 32px;
-  max-width: 760px;
-  background: rgb(255 255 255 / 0.9);
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.eyebrow {
-  font-size: 0.875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 600;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+  padding-block: 40px 104px;
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin: 20px 0 24px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.open {
+  margin-top: 28px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* The photo sits in an arch, echoing the logo's mirror, with an outer arch line. */
+.hero-media {
+  position: relative;
+  justify-self: end;
+  width: 480px;
+}
+
+.hero-media::before {
+  content: "";
+  position: absolute;
+  inset: -16px -16px 0;
+  border: 1.5px solid var(--charcoal);
+  border-bottom: 0;
+  border-radius: 256px 256px 0 0;
+  pointer-events: none;
+}
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 240px 240px 0 0;
+}
+
+.hero-tag {
+  position: absolute;
+  left: -56px;
+  bottom: 40px;
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 12px 32px rgb(46 43 47 / 12%);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.hero-tag b {
+  display: block;
+  font: 700 1.25rem/1.3 var(--font-head);
+}
+
+/* Section headings with a side note */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.section-head h2 {
+  margin-top: 12px;
+}
+
+.section-head > p {
+  max-width: 420px;
 }
 
 /* Services */
 .services {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
-  padding-block: 40px 80px;
-}
-
-.services-intro {
-  flex: 1 1 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.services-intro h2,
-.booking-intro h2 {
-  font-size: clamp(2.25rem, 4.5vw, 3rem);
+  background: var(--paper);
+  padding-block: 104px;
 }
 
 .service-list {
-  flex: 2 1 520px;
   list-style: none;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.service {
+.card {
+  background: var(--stone);
+  border-radius: 16px;
+  padding: 32px 28px;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding-block: 24px;
-  border-bottom: 1px solid var(--rule);
+  flex-direction: column;
+  min-height: 280px;
 }
 
-.service h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
+.card-arch {
+  width: 40px;
+  height: 52px;
+  border: 1.5px solid var(--violet);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  margin-bottom: 28px;
+}
+
+.card .muted {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-top: 10px;
+  flex: 1;
 }
 
 .price {
-  font-size: 1.25rem;
+  margin-top: 24px;
+  font: 700 1.75rem/1.2 var(--font-head);
+  color: var(--violet);
+}
+
+/* Studio */
+.studio {
+  background: var(--charcoal);
+  color: var(--stone);
+  padding-block: 104px;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.studio-photo {
+  height: 520px;
+  border-radius: 16px;
+}
+
+.studio .eyebrow {
+  color: var(--lilac);
+}
+
+.studio h2 {
+  margin-top: 16px;
+}
+
+.studio-text p:not(.eyebrow) {
+  color: var(--line);
+  margin: 20px 0 36px;
+  max-width: 420px;
+}
+
+/* Stylists */
+.stylists {
+  padding-block: 104px;
+}
+
+.people {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.person-photo {
+  width: 240px;
+  height: 300px;
+  border-radius: 120px 120px 12px 12px;
+}
+
+.role {
+  color: var(--violet);
   font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
+  font-size: 0.9375rem;
+  margin-top: 6px;
+}
+
+.person .muted {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+/* Results */
+.results {
+  background: var(--mist);
+  padding-block: 104px;
+}
+
+.shots {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.shot-photo {
+  height: 460px;
+  border-radius: 16px;
+}
+
+.shot p {
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+/* Booking steps */
+.steps {
+  background: var(--violet);
+  color: var(--stone);
+  padding-block: 96px;
+}
+
+.steps h2 {
+  text-align: center;
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+  counter-reset: step;
+}
+
+.step-list li {
+  border-top: 1.5px solid rgb(241 238 234 / 50%);
+  padding-top: 28px;
+  counter-increment: step;
+}
+
+.step-list li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 20px;
+  font: 400 2.75rem/1 var(--font-display);
+}
+
+.step-list p {
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 /* Booking */
-.panel {
-  background: var(--panel);
-  padding-block: 80px;
+.book-section {
+  padding-block: 104px;
 }
 
-.booking {
+.book-card {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.book-photo {
+  min-height: 520px;
+}
+
+.book-panel {
+  padding: 56px;
+}
+
+.book-panel h2 {
+  margin: 16px 0;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+/* Each line stays whole; on very narrow screens the time moves under the days. */
+.hours {
+  background: var(--mist);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 28px 0 32px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.hours div {
   display: flex;
   flex-wrap: wrap;
-  gap: 48px;
+  column-gap: 16px;
 }
 
-.booking-intro {
-  flex: 1 1 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.hours dt,
+.hours dd {
+  white-space: nowrap;
+}
+
+.hours dd {
+  margin-left: auto;
 }
 
 .booking-form {
-  flex: 1 1 480px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -343,7 +605,7 @@ a:hover {
 
 .field label {
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .field input,
@@ -353,8 +615,8 @@ a:hover {
   padding: 0 14px;
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
-  background: var(--panel);
-  color: var(--text);
+  background: #fff;
+  color: var(--charcoal);
 }
 
 .field input[aria-invalid="true"],
@@ -385,63 +647,333 @@ a:hover {
 }
 
 .form-status-success {
-  background: var(--hero);
-  color: var(--text);
+  background: var(--mist);
+  color: var(--charcoal);
 }
 
 .form-status-error {
-  background: #fbe9ec;
+  background: var(--error-bg);
   color: var(--error);
 }
 
 /* Footer */
 .site-footer {
-  display: flex;
-  flex-wrap: wrap;
+  background: var(--charcoal);
+  color: var(--stone);
+  padding-block: 88px 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1.5fr 1.2fr;
   gap: 48px;
-  justify-content: space-between;
-  padding-block: 64px;
+}
+
+.footer-logo {
+  width: auto;
+  height: 150px;
 }
 
 .footer-heading {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  letter-spacing: 0.1em;
+  font: 600 0.8125rem/1.5 var(--font-body);
+  letter-spacing: 0.23em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
+  color: var(--lilac);
+  margin-bottom: 16px;
 }
 
-.credit {
-  align-self: flex-end;
+.site-footer p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--line);
 }
 
-/* Phones */
-@media (max-width: 560px) {
-  .booking-form {
+.map {
+  position: relative;
+  height: 200px;
+  border-radius: 16px;
+  background: var(--map);
+  overflow: hidden;
+}
+
+.road {
+  position: absolute;
+  background: var(--map-road);
+}
+
+.road-a {
+  left: 0;
+  right: 0;
+  top: 46%;
+  height: 14px;
+}
+
+.road-b {
+  top: 0;
+  bottom: 0;
+  left: 30%;
+  width: 14px;
+}
+
+.road-c {
+  top: 0;
+  bottom: 0;
+  left: 72%;
+  width: 10px;
+}
+
+.road-d {
+  left: 0;
+  right: 0;
+  top: 16%;
+  height: 8px;
+}
+
+/* The map pin is a small arch, like the logo. */
+.pin {
+  position: absolute;
+  left: 52%;
+  top: 38%;
+  width: 26px;
+  height: 34px;
+  border-radius: 13px 13px 2px 2px;
+  background: var(--lilac);
+}
+
+.footer-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--map-road);
+}
+
+.site-footer .footer-base p {
+  font-size: 0.8125rem;
+  color: var(--base);
+}
+
+.social {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+/* 44px tall, like every other tap target on the page. */
+.social a {
+  color: var(--base);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.book-bar {
+  display: none;
+}
+
+/* Tablets and small laptops */
+@media (max-width: 1100px) {
+  .site-header nav {
+    gap: 20px;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero {
+    gap: 48px;
+  }
+
+  .hero-media {
+    width: min(480px, 100% - 16px);
+  }
+
+  .hero-tag {
+    left: -24px;
+  }
+
+  .service-list,
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .people {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* On phones the photo sits above the headline card instead of behind it,
-     so the photo stays visible. */
+  .studio-grid {
+    gap: 48px;
+  }
+
+  .shot-photo {
+    height: 380px;
+  }
+
+  .book-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-photo {
+    min-height: 320px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones and small tablets */
+@media (max-width: 760px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .site-header {
+    min-height: 80px;
+    gap: 12px;
+  }
+
+  .site-header nav a:not(.button) {
+    display: none;
+  }
+
+  .site-header .button-small {
+    padding: 0 16px;
+  }
+
+  h1 {
+    font-size: 2.75rem;
+    line-height: 1.18;
+  }
+
+  h2 {
+    font-size: 2.125rem;
+    line-height: 1.24;
+  }
+
   .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding-block: 16px 72px;
+  }
+
+  .hero-media {
+    justify-self: center;
+    width: min(300px, 100% - 32px);
+  }
+
+  .hero-tag {
+    left: -12px;
+    bottom: 20px;
+  }
+
+  .services,
+  .studio,
+  .stylists,
+  .results,
+  .book-section,
+  .steps {
+    padding-block: 72px;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .section-head > p,
+  .section-head > .button {
+    margin-top: 12px;
+  }
+
+  .service-list,
+  .shots,
+  .step-list,
+  .studio-grid,
+  .booking-form,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
     min-height: 0;
+  }
+
+  .studio-grid {
+    gap: 32px;
+  }
+
+  .studio-photo {
+    height: 300px;
+  }
+
+  .person {
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+  }
+
+  .person-photo {
+    width: 120px;
+    height: 150px;
+  }
+
+  .book-photo {
+    min-height: 260px;
+  }
+
+  .book-panel {
+    padding: 32px 24px;
+  }
+
+  .book-panel h2 {
+    font-size: 2.125rem;
+  }
+
+  .hours {
+    padding: 16px 18px;
+    font-size: 0.875rem;
+  }
+
+  .footer-grid {
+    gap: 36px;
+  }
+
+  .footer-base {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 72px;
   }
 
-  .hero-photo {
-    position: relative;
-    height: 280px;
+  .book-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 20px;
+    background: var(--paper);
+    box-shadow: 0 -8px 24px rgb(46 43 47 / 12%);
+    z-index: 9;
   }
 
-  .hero-text {
-    margin: -48px 12px 0;
-    padding: 24px;
+  .book-bar .button {
+    width: 100%;
   }
+}
 
-  .service {
-    flex-direction: column;
-    gap: 4px;
+/* The narrowest phones: the wordmark keeps its 220px brand-guide minimum, so the
+   header button gives way to the Book now bar fixed at the bottom of the screen. */
+@media (max-width: 379px) {
+  .site-header .button-small {
+    display: none;
   }
 }

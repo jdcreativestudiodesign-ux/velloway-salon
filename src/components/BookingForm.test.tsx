@@ -73,6 +73,8 @@ describe("BookingForm", () => {
     expect(day).toHaveValue("2026-12-06");
     expect(screen.getByLabelText("Your name")).toHaveValue("Alex Rivera");
     expect(screen.getByLabelText("Your name")).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText("Service")).toHaveValue("cut");
+    expect(screen.getByLabelText("Preferred time")).toHaveValue("morning");
     expect(screen.getByRole("status")).toHaveTextContent("Please check the highlighted fields.");
   });
 });

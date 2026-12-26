@@ -7,7 +7,7 @@
 **What I built.**
 - A one-page site with the service menu, prices, opening hours and a clear "Book a visit" button.
 - A booking form that checks each request before accepting it, and explains any problem in plain English.
-- A calm lavender-and-grey look with elegant headings, built mobile-first.
+- A full brand look (stone, charcoal and violet, an arched-mirror logo, photos of the studio, the stylists and their work), built mobile-first.
 
 **What it does.**
 - Refuses closed days, past days, days too far ahead, and Saturday evening slots after closing time.
@@ -15,7 +15,8 @@
 - Keeps everything the visitor typed when something needs fixing.
 - Works on phones, with keyboards and screen readers, and even with JavaScript turned off.
 - Blocks simple spam bots without making people solve a puzzle.
+- Strict security headers: only the site's own scripts can run, and no trackers or font services.
 
-**Proof.** 51 automated tests. A script plants 14 deliberate bugs, one at a time, and all 14 are caught. Checked in a real browser at laptop and phone sizes, with and without JavaScript.
+**Proof.** 142 automated tests. A script plants 32 deliberate bugs, one at a time, and all 32 are caught. Checked in a real browser at laptop and phone sizes, with and without JavaScript.
 
 **Stack.** Next.js, React, TypeScript, Vitest. Comes with a README and setup steps.

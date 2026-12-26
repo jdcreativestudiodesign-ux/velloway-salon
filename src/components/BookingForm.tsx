@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { requestBooking, type BookingState } from "@/app/actions";
 import type { BookingField } from "@/lib/booking";
 import { SERVICES, TIMES } from "@/lib/salon";
@@ -27,6 +27,17 @@ function FieldError({ state, field }: { state: BookingState; field: BookingField
 export function BookingForm() {
   const [state, formAction, pending] = useActionState(requestBooking, initialState);
   const values = state.values;
+
+  // React resets the form after each request, and a select's default choice is
+  // only applied when it first appears. Counting the replies and using the count
+  // as the selects' key re-creates them, so the visitor's choices come back after
+  // an error.
+  const [lastState, setLastState] = useState(state);
+  const [reply, setReply] = useState(0);
+  if (state !== lastState) {
+    setLastState(state);
+    setReply(reply + 1);
+  }
 
   return (
     <form action={formAction} className="booking-form" aria-label="Booking request">
@@ -63,6 +74,7 @@ export function BookingForm() {
       <div className="field">
         <label htmlFor="service">Service</label>
         <select
+          key={`service-${reply}`}
           id="service"
           name="service"
           required
@@ -97,6 +109,7 @@ export function BookingForm() {
       <div className="field field-wide">
         <label htmlFor="time">Preferred time</label>
         <select
+          key={`time-${reply}`}
           id="time"
           name="time"
           required
